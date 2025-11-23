@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course - </title>
+
+    
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/course.css">
+    
+    <link rel="stylesheet" href="css/authentication.css">
+    <script src="js/ApiService.js"></script>
+    <script src="js/crypto-js.min.js"></script>
+    <script src="js/authentication.js"></script>
+</head>
+<body>
+
+    
+
+    <div class="docs-container">
+        <div class="sidebar">
+            <div class="sidebarhide">
+                <div class="hSidebarToggleBtn">
+                    <div class="btn"  id="hiddedSidebarToggleBtn">
+                        <svg fill="var(--text-color)" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <rect id="Icons" x="-128" y="-192" width="1280" height="800" style="fill:none;"></rect> <g id="Icons1" serif:id="Icons"> <g id="Strike"> </g> <g id="H1"> </g> <g id="H2"> </g> <g id="H3"> </g> <g id="list-ul"> </g> <g id="hamburger-1"> </g> <g id="hamburger-2"> </g> <g id="list-ol"> </g> <g id="list-task"> </g> <g id="trash"> </g> <g id="vertical-menu"> </g> <g id="horizontal-menu"> </g> <g id="sidebar-2"> <path d="M50.008,56.043l-35.989,0c-3.309,0 -5.995,-2.686 -5.995,-5.995l0,-36.011c0,-3.308 2.686,-5.994 5.995,-5.995l35.989,0c3.309,0.001 5.995,2.687 5.995,5.995l0,36.011c0,3.309 -2.686,5.995 -5.995,5.995Zm-25.984,-4.001l0,-39.999l-9.012,0c-1.65,0 -2.989,1.339 -2.989,2.989l0,34.021c0,1.65 1.339,2.989 2.989,2.989l9.012,0Zm24.991,-39.999l-20.991,0l0,39.999l20.991,0c1.65,0 2.989,-1.339 2.989,-2.989l0,-34.021c0,-1.65 -1.339,-2.989 -2.989,-2.989Z"></path> <rect x="14.611" y="16.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> <rect x="14.611" y="24.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> <rect x="14.611" y="20.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> </g> <g id="Pen"> </g> <g id="Pen1" serif:id="Pen"> </g> <g id="clock"> </g> <g id="external-link"> </g> <g id="hr"> </g> <g id="info"> </g> <g id="warning"> </g> <g id="plus-circle"> </g> <g id="minus-circle"> </g> <g id="vue"> </g> <g id="cog"> </g> <g id="logo"> </g> <g id="radio-check"> </g> <g id="eye-slash"> </g> <g id="eye"> </g> <g id="toggle-off"> </g> <g id="shredder"> </g> <g id="spinner--loading--dots-" serif:id="spinner [loading, dots]"> </g> <g id="react"> </g> <g id="check-selected"> </g> <g id="turn-off"> </g> <g id="code-block"> </g> <g id="user"> </g> <g id="coffee-bean"> </g> <g id="coffee-beans"> <g id="coffee-bean1" serif:id="coffee-bean"> </g> </g> <g id="coffee-bean-filled"> </g> <g id="coffee-beans-filled"> <g id="coffee-bean2" serif:id="coffee-bean"> </g> </g> <g id="clipboard"> </g> <g id="clipboard-paste"> </g> <g id="clipboard-copy"> </g> <g id="Layer1"> </g> </g> </g></svg>
+                    </div>
+                    <div class="btn">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M16.6725 16.6412L21 21M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebarHoverToggle" id="sidebarHoverToggle">
+
+            </div>
+            <div class="sibebarBody" id="sibebarBody">
+                <div class="header sbbChild">
+                    <div class="wrapper">
+                        <div class="logo">
+                            <svg  version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <circle style="fill:#31BAFD;" cx="256" cy="256" r="256"></circle> <path style="fill:#2B9ED8;" d="M306.643,506.98c100.973-20.263,180.457-99.93,200.463-200.995L355.992,154.871l-72.983,68.375 L146.934,347.27L306.643,506.98z"></path> <circle style="fill:#E6F3FF;" cx="256" cy="256" r="142.222"></circle> <path style="fill:#CFDBE6;" d="M398.222,256c0-78.546-63.674-142.222-142.22-142.222v284.444 C334.548,398.222,398.222,334.546,398.222,256z"></path> <path style="fill:#324A5E;" d="M256,113.778c-39.274,0-71.111,31.837-71.111,71.111S216.726,256,256,256 s71.111,31.837,71.111,71.111S295.274,398.222,256,398.222c78.548,0,142.222-63.676,142.222-142.222S334.548,113.778,256,113.778z"></path> <path style="fill:#2B3B4E;" d="M398.222,256c0-78.546-63.674-142.222-142.22-142.222V256c39.274,0,71.111,31.837,71.111,71.111 c0,39.272-31.837,71.111-71.111,71.111l0,0C334.548,398.222,398.222,334.546,398.222,256z"></path> <polygon style="fill:#324A5E;" points="256,398.222 256.002,398.222 256.002,398.222 "></polygon> <circle style="fill:#E6F3FF;" cx="256" cy="185.32" r="21.549"></circle> <path style="fill:#CFDBE6;" d="M277.549,185.32c0-11.9-9.647-21.549-21.549-21.549v43.098 C267.902,206.869,277.549,197.22,277.549,185.32z"></path> <circle style="fill:#324A5E;" cx="256" cy="334.438" r="21.549"></circle> <path style="fill:#2B3B4E;" d="M277.549,334.438c0-11.9-9.647-21.549-21.549-21.549v43.098 C267.902,355.987,277.549,346.338,277.549,334.438z"></path> </g></svg>
+                            <span>Trackora</span>
+                        </svg>
+                        </div>
+                        <div class="sidebarToggleBtn" id="sidebarToggleBtn" >
+                            <svg fill="var(--text-color)" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <rect id="Icons" x="-128" y="-192" width="1280" height="800" style="fill:none;"></rect> <g id="Icons1" serif:id="Icons"> <g id="Strike"> </g> <g id="H1"> </g> <g id="H2"> </g> <g id="H3"> </g> <g id="list-ul"> </g> <g id="hamburger-1"> </g> <g id="hamburger-2"> </g> <g id="list-ol"> </g> <g id="list-task"> </g> <g id="trash"> </g> <g id="vertical-menu"> </g> <g id="horizontal-menu"> </g> <g id="sidebar-2"> <path d="M50.008,56.043l-35.989,0c-3.309,0 -5.995,-2.686 -5.995,-5.995l0,-36.011c0,-3.308 2.686,-5.994 5.995,-5.995l35.989,0c3.309,0.001 5.995,2.687 5.995,5.995l0,36.011c0,3.309 -2.686,5.995 -5.995,5.995Zm-25.984,-4.001l0,-39.999l-9.012,0c-1.65,0 -2.989,1.339 -2.989,2.989l0,34.021c0,1.65 1.339,2.989 2.989,2.989l9.012,0Zm24.991,-39.999l-20.991,0l0,39.999l20.991,0c1.65,0 2.989,-1.339 2.989,-2.989l0,-34.021c0,-1.65 -1.339,-2.989 -2.989,-2.989Z"></path> <rect x="14.611" y="16.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> <rect x="14.611" y="24.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> <rect x="14.611" y="20.042" width="6.569" height="2" style="fill-rule:nonzero;"></rect> </g> <g id="Pen"> </g> <g id="Pen1" serif:id="Pen"> </g> <g id="clock"> </g> <g id="external-link"> </g> <g id="hr"> </g> <g id="info"> </g> <g id="warning"> </g> <g id="plus-circle"> </g> <g id="minus-circle"> </g> <g id="vue"> </g> <g id="cog"> </g> <g id="logo"> </g> <g id="radio-check"> </g> <g id="eye-slash"> </g> <g id="eye"> </g> <g id="toggle-off"> </g> <g id="shredder"> </g> <g id="spinner--loading--dots-" serif:id="spinner [loading, dots]"> </g> <g id="react"> </g> <g id="check-selected"> </g> <g id="turn-off"> </g> <g id="code-block"> </g> <g id="user"> </g> <g id="coffee-bean"> </g> <g id="coffee-beans"> <g id="coffee-bean1" serif:id="coffee-bean"> </g> </g> <g id="coffee-bean-filled"> </g> <g id="coffee-beans-filled"> <g id="coffee-bean2" serif:id="coffee-bean"> </g> </g> <g id="clipboard"> </g> <g id="clipboard-paste"> </g> <g id="clipboard-copy"> </g> <g id="Layer1"> </g> </g> </g></svg>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-search sbbChild">
+                    <div class="wrapper ">
+                        <div class="sicon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M16.6725 16.6412L21 21M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            <div class="stext">
+                                Search
+                            </div>
+                        </div>
+                        <div class="ssckey">
+                            <div class="key">Ctrl</div>
+                            <div class="key">K</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-search sbbChild">
+                    <div class="wrapper" id="selectCourseBtn">
+                        <div class="sicon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" mirror-in-rtl="true" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill="var(--text-color)" d="M7.857 10H2.142C.962 10 0 9.04 0 7.857V2.143C0 .96.96 0 2.142 0h5.715C9.04 0 10 .96 10 2.143v5.714C10 9.04 9.04 10 7.857 10zM2.142 2C2.066 2 2 2.067 2 2.143v5.714c0 .076.066.143.142.143h5.715C7.933 8 8 7.933 8 7.857V2.143C8 2.067 7.933 2 7.857 2H2.142zM7.857 24H2.142C.962 24 0 23.04 0 21.857v-5.715C0 14.962.96 14 2.142 14h5.715C9.04 14 10 14.96 10 16.143v5.715C10 23.038 9.04 24 7.857 24zm-5.715-8c-.076 0-.142.066-.142.143v5.715c0 .076.066.142.142.142h5.715c.076 0 .143-.066.143-.143v-5.715c0-.076-.067-.142-.143-.142H2.142zM21.857 24h-5.715C14.96 24 14 23.04 14 21.857v-5.715C14 14.96 14.96 14 16.142 14h5.715C23.04 14 24 14.96 24 16.14v5.715C24 23.04 23.037 24 21.856 24zm-5.715-8c-.076 0-.143.066-.143.143v5.715c0 .076.065.143.142.143h5.715c.076 0 .143-.065.143-.142v-5.715c0-.076-.066-.143-.143-.143h-5.715zM17.818 12.364c-.55 0-1.098-.208-1.516-.626l-4.04-4.04c-.837-.836-.837-2.196 0-3.03L16.3.625c.808-.808 2.225-.807 3.03 0l4.04 4.04c.837.835.837 2.195 0 3.03l-4.04 4.04c-.418.42-.967.628-1.514.628zm0-10.364c-.028 0-.067.007-.102.04l-4.04 4.04c-.055.055-.055.15 0 .203l4.04 4.04c.055.055.147.056.202 0l4.04-4.04c.055-.054.055-.148 0-.202l-4.04-4.04c-.034-.033-.073-.04-.1-.04z"></path> </g></svg>
+                            <div class="stext" id="selectCourseText">
+                                Course
+                            </div>
+                        </div>
+                        <div class="ssckey">
+                            <div class="k">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M5.70711 16.1359C5.31659 16.5264 5.31659 17.1596 5.70711 17.5501L10.5993 22.4375C11.3805 23.2179 12.6463 23.2176 13.4271 22.4369L18.3174 17.5465C18.708 17.156 18.708 16.5228 18.3174 16.1323C17.9269 15.7418 17.2937 15.7418 16.9032 16.1323L12.7176 20.3179C12.3271 20.7085 11.6939 20.7085 11.3034 20.3179L7.12132 16.1359C6.7308 15.7454 6.09763 15.7454 5.70711 16.1359Z" fill="var(--text-color)"></path> <path d="M18.3174 7.88675C18.708 7.49623 18.708 6.86307 18.3174 6.47254L13.4252 1.58509C12.644 0.804698 11.3783 0.805008 10.5975 1.58579L5.70711 6.47615C5.31658 6.86667 5.31658 7.49984 5.70711 7.89036C6.09763 8.28089 6.7308 8.28089 7.12132 7.89036L11.307 3.70472C11.6975 3.31419 12.3307 3.31419 12.7212 3.70472L16.9032 7.88675C17.2937 8.27728 17.9269 8.27728 18.3174 7.88675Z" fill="var(--text-color)"></path> </g></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wrapper selectOther" id="selectCourse">
+                        <div class="selectCourseItems" data-course-selected="Se">Se</div>
+                        <div class="selectCourseItems" data-course-selected="C1">Se</div>
+                        <div class="selectCourseItems" data-course-selected="C2">Se</div>
+                    </div>
+                </div>
+                <div class="course-menu sbbChild">
+                    <div class="course-menu-header">Introduction</div>
+                    <div class="course-menu-list">
+                        <div class="cm-item" item-data="qs">
+                            <div class="cmi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M20 12V4C20 2.89543 19.1046 2 18 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V18.5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M13 2V14L16.8182 11L20 14V5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="cmi-text">Overview</div>
+                        </div>
+                        
+                        <div class="cm-item" item-data="tasks">
+                            <div class="cmi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M20 12V4C20 2.89543 19.1046 2 18 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V18.5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M13 2V14L16.8182 11L20 14V5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="cmi-text">Tasks</div>
+                        </div>
+                        <div class="cm-item" item-data="progress">
+                            <div class="cmi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M20 12V4C20 2.89543 19.1046 2 18 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V18.5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M13 2V14L16.8182 11L20 14V5" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="cmi-text">Progress</div>
+                        </div>
+
+                    </div>
+                    <div class="course-menu-header modules-margin-top">Modules</div>
+                    <div class="course-menu-list module" id="courseModuleList">
+                        <div class="module-item-shimmer shimmer"></div>
+                        <!-- <div class="module-item">
+                            <div class="module-item-wrappar">
+                                <div class="module-text">
+                                    Core Java
+                                </div>
+                                <div class="module-item-dicon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" fill="var(--text-color)"></path> </g></svg>
+                                </div>
+                            </div>
+                            <div class="module-topics">
+                                <div class="mt-item" data-item="IDE" parent="CJV">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            IDE Tools– Eclipse
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item active" data-item="OVR" parent="CJV">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Overview  
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item" data-item="FJV" parent="CJV">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Features of JAVA
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-item">
+                            <div class="module-item-wrappar">
+                                <div class="module-text">
+                                    Core Java
+                                </div>
+                                <div class="module-item-dicon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" fill="var(--text-color)"></path> </g></svg>
+                                </div>
+                            </div>
+                            <div class="module-topics">
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            IDE Tools– Eclipse
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Overview  
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Features of JAVA
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-item">
+                            <div class="module-item-wrappar">
+                                <div class="module-text">
+                                    Core Java
+                                </div>
+                                <div class="module-item-dicon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" fill="var(--text-color)"></path> </g></svg>
+                                </div>
+                            </div>
+                            <div class="module-topics">
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            IDE Tools– Eclipse
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Overview  
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-item">
+                                    <div class="mt-item-wrappar">
+                                        <div class="mt-item-text">
+                                            Features of JAVA
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="l1-topics sbbChild" style="display: none;">
+                    <div class="l1-header">Topic</div>
+                    <div class="l1-list">
+                        <div class="l1-item">h</div>
+                        <div class="l1-item">h</div>
+                        <div class="l1-item">h</div>
+                        <div class="l1-item">h</div>
+                        <div class="l1-item">h</div>
+                        <div class="l1-item">h</div>
+                    </div>
+                </div>
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-footer sbbChild">
+                    <div class="profile" id="footerProfileBtn">
+
+                    </div>
+                    
+                    <div class="footerActionButtons">
+                        <div class="actionBtn" onclick="logout()">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 18.25C11.5858 18.25 11.25 18.5858 11.25 19C11.25 19.4142 11.5858 19.75 12 19.75H18C18.9665 19.75 19.75 18.9665 19.75 18V6C19.75 5.0335 18.9665 4.25 18 4.25H12C11.5858 4.25 11.25 4.58579 11.25 5C11.25 5.41421 11.5858 5.75 12 5.75L18 5.75C18.1381 5.75 18.25 5.86193 18.25 6L18.25 18C18.25 18.1381 18.1381 18.25 18 18.25H12Z" fill="var(--text-color)"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M14.5031 14.3652C15.1934 14.3652 15.7531 13.8056 15.7531 13.1152V10.8747C15.7531 10.1843 15.1934 9.6247 14.5031 9.6247L9.89048 9.6247C9.88396 9.55128 9.87713 9.47787 9.87 9.40448L9.81597 8.8486C9.73354 8.00049 8.83294 7.49258 8.06451 7.86084C6.43029 8.64403 4.95085 9.71578 3.69736 11.0245L3.59816 11.1281C3.13395 11.6128 3.13395 12.3771 3.59815 12.8618L3.69736 12.9654C4.95085 14.2741 6.43029 15.3459 8.06451 16.1291C8.83293 16.4973 9.73354 15.9894 9.81597 15.1413L9.87 14.5854C9.87713 14.512 9.88396 14.4386 9.89048 14.3652H14.5031ZM9.19511 12.8652C8.92874 12.8652 8.69326 13.0045 8.56008 13.216C8.49523 13.319 8.45464 13.4391 8.44656 13.5685C8.42842 13.8594 8.40524 14.15 8.37703 14.4403L8.36135 14.6017C7.3253 14.0677 6.36316 13.4028 5.49838 12.6239C5.27402 12.4218 5.05622 12.2121 4.84538 11.995C5.86892 10.9409 7.05651 10.0607 8.36135 9.38824L8.37703 9.54959C8.40524 9.83987 8.42842 10.1305 8.44656 10.4214C8.47122 10.8167 8.79902 11.1247 9.19511 11.1247H14.2531V12.8652H9.19511Z" fill="var(--text-color)"></path> </g></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="contents-body" >
+            <div class="selectedModule" id="selectedModule">
+                SelectedModule
+            </div>
+            <div class="selectedTopic" id="selectedTopic">
+                <span class="selectedTopicText">Selected Topic</span>
+                <span class="selectedTopicDesc"></span>
+            </div>
+            <div class="st-divider"></div>
+            <div class="subtopics" id="actualContentId">
+
+                <div class="course-details">
+                    <div class="courseContentHeader">Syllabus</div>
+                    <div class="deatilsBody">
+                        <div class="courseContentSubHeader"></div>
+                        <div class="syllabus">
+                            <div class="syllabus-course-module openTopics">
+                                <div class="scm-item-header">Introduction</div>
+                                <div class="scm-items">
+                                    <div class="scm-item">
+                                        <div class="iconTextWrappar">
+                                            
+                                            <div class="scm-item-icon">H</div>
+                                            <div class="scm-item-text">Introduction</div>
+                                        </div>
+                                        <div class="topicCount">
+
+                                        </div>
+                                    </div>
+                                    <div class="scm-item">
+                                        <div class="iconTextWrappar">
+                                            
+                                            <div class="scm-item-icon">H</div>
+                                            <div class="scm-item-text">Introduction</div>
+                                        </div>
+                                        <div class="topicCount">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="syllabus-course-module">
+                                <div class="scm-item-header">Introduction</div>
+                                <div class="scm-items">
+                                    <div class="scm-item">
+                                        <div class="iconTextWrappar">
+                                            
+                                            <div class="scm-item-icon">H</div>
+                                            <div class="scm-item-text">Introduction</div>
+                                        </div>
+                                        <div class="topicCount">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="scm-items">
+                                    <div class="scm-item">
+                                        <div class="iconTextWrappar">
+                                            
+                                            <div class="scm-item-icon">H</div>
+                                            <div class="scm-item-text">Introduction</div>
+                                        </div>
+                                        <div class="topicCount">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-details">
+                    <div class="courseContentHeader">Requirements</div>
+                    <div class="deatilsBody">
+                        <ul class="requirementItems">
+                            <li>Basic System Administration</li>
+                            <li>Basic System Administration</li>
+                            <li>Basic System Administration</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="course-details">
+                    <div class="courseContentHeader">Description</div>
+                    <div class="deatilsBody">
+                        <p>
+                            Learning Kubernetes is essential for any DevOps professional. DevOps engineers are always in demand. Currently, the average Silicon Valley salary for a DevOps engineer is 20% higher than what a software engineer makes. And one of the most in-demand skills is Kubernetes Deployment.
+                        </p>
+                        <p>
+                            Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications. It was originally designed by Google and is now maintained by the Cloud Native Computing Foundation. Simplify Complex Technology
+
+                            
+                        </p>
+                        <p>
+This course helps you gain the knowledge required to design and deploy cloud-native applications on a Kubernetes cluster. A series of well-designed lectures with animation and illustrations help you understand complex concepts easily.
+                        </p>
+                    </div>
+                </div>
+                <!-- <div class="course-details">
+                    <div class="courseContentHeader">Requirements</div>
+                    
+                </div>
+                <div class="course-details">
+                    <div class="courseContentHeader">Description</div>
+                    
+                </div> -->
+            </div>
+
+            <div class="subtopics" id="subtopicsContainer">
+                <div class="st-item" >
+                    <div class="sti sti-header">Subtopic 1</div>
+                    <div class="sti sti-body">Subtopic 1 Body</div>
+                    <div class="sti sti-tasks">
+                        <div class="sti-tasks-header">
+                            Tasks
+                        </div>
+                        <div class="sti-tasks-body">
+                            <div class="stt-item">
+                                <div class="stt-item-wrappar">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path
+                                                    d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16.78 9.7L11.11 15.37C10.97 15.51 10.78 15.59 10.58 15.59C10.38 15.59 10.19 15.51 10.05 15.37L7.22 12.54C6.93 12.25 6.93 11.77 7.22 11.48C7.51 11.19 7.99 11.19 8.28 11.48L10.58 13.78L15.72 8.64C16.01 8.35 16.49 8.35 16.78 8.64C17.07 8.93 17.07 9.4 16.78 9.7Z"
+                                                    fill="#292D32"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div class="stt-item-header">
+                                        Sum of array
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                            <div class="stt-item">
+                                <div class="stt-item-wrappar">
+                                    <div class="icon completed">
+                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path
+                                                    d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16.78 9.7L11.11 15.37C10.97 15.51 10.78 15.59 10.58 15.59C10.38 15.59 10.19 15.51 10.05 15.37L7.22 12.54C6.93 12.25 6.93 11.77 7.22 11.48C7.51 11.19 7.99 11.19 8.28 11.48L10.58 13.78L15.72 8.64C16.01 8.35 16.49 8.35 16.78 8.64C17.07 8.93 17.07 9.4 16.78 9.7Z"
+                                                    fill="#292D32"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div class="stt-item-header">
+                                        Sum of array
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div class="stt-item" >
+                                <div class="stt-item-wrappar">
+                                    <div class="icon completed">
+                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path
+                                                    d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16.78 9.7L11.11 15.37C10.97 15.51 10.78 15.59 10.58 15.59C10.38 15.59 10.19 15.51 10.05 15.37L7.22 12.54C6.93 12.25 6.93 11.77 7.22 11.48C7.51 11.19 7.99 11.19 8.28 11.48L10.58 13.78L15.72 8.64C16.01 8.35 16.49 8.35 16.78 8.64C17.07 8.93 17.07 9.4 16.78 9.7Z"
+                                                    fill="#292D32"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div class="stt-item-header">
+                                        Sum of array
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sti sti-remarks" style="display: none;">
+                        <div class="sti-remarks-header">
+                            Subtopic remarks
+                        </div>
+                        <div class="sti-remarks-body">
+                            Subtopic Body
+                        </div>
+
+                    </div>
+                </div>
+                <div class="st-item" style="display: none;">
+                    <div class="sti sti-header">Subtopic 2</div>
+                    <div class="sti sti-body">Subtopic 2 Body</div>
+                    <div class="sti sti-tasks">
+                        <div class="sti-tasks-header">
+                            Subtopic 2 tasks
+                        </div>
+                        <div class="sti-tasks-body">
+                            Subtopic body
+                        </div>
+                    </div>
+                    <div class="sti sti-remarks">
+                        <div class="sti-remarks-header">
+                            Subtopic remarks
+                        </div>
+                        <div class="sti-remarks-body">
+                            Subtopic Body
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="st-item" style="display: none;">
+                    <div class="sti sti-header">Subtopic 3</div>
+                    <div class="sti sti-body">Subtopic 3 Body</div>
+                    <div class="sti sti-tasks">
+                        <div class="sti-tasks-header">
+                            Subtopic 3 tasks
+                        </div>
+                        <div class="sti-tasks-body">
+                            Subtopic body
+                        </div>
+                    </div>
+                    <div class="sti sti-remarks">
+                        <div class="sti-remarks-header">
+                            Subtopic remarks
+                        </div>
+                        <div class="sti-remarks-body">
+                            Subtopic Body
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="st-item" style="display: none;">
+                    <div class="sti sti-header">Subtopic 4</div>
+                    <div class="sti sti-body">Subtopic 4 Body</div>
+                    <div class="sti sti-tasks">
+                        <div class="sti-tasks-header">
+                            Subtopic 4 tasks
+                        </div>
+                        <div class="sti-tasks-body">
+                            Subtopic body
+                        </div>
+                    </div>
+                    <div class="sti sti-remarks">
+                        <div class="sti-remarks-header">
+                            Subtopic remarks
+                        </div>
+                        <div class="sti-remarks-body">
+                            Subtopic Body
+                        </div>
+
+                    </div>
+                </div>
+
+            <div class="st-divider"  style="display: none;"></div> 
+            <div class="nextPrevBtn" style="display: none;">
+                <div class="prevBtn npBtn">
+                    <div class="prevBtnText">Prev</div>
+                    <div class="npBtnDesc">Prev Topic Desc</div>
+                </div>
+                <div class="nextBtn npBtn disable">
+                    <div class="nextBtnText rtBtn">Next</div>
+                    <div class="npBtnDesc rtBtn">Next Topic Desc</div>
+                </div>
+            </div>
+
+            </div>
+
+            <div class="contents-body-margin-bottom"></div>
+        </div>
+        <div class="onthispage">
+            <div class="header">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 18.25C11.5858 18.25 11.25 18.5858 11.25 19C11.25 19.4142 11.5858 19.75 12 19.75H18C18.9665 19.75 19.75 18.9665 19.75 18V6C19.75 5.0335 18.9665 4.25 18 4.25H12C11.5858 4.25 11.25 4.58579 11.25 5C11.25 5.41421 11.5858 5.75 12 5.75L18 5.75C18.1381 5.75 18.25 5.86193 18.25 6L18.25 18C18.25 18.1381 18.1381 18.25 18 18.25H12Z" fill="var(--text-color)"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M14.5031 14.3652C15.1934 14.3652 15.7531 13.8056 15.7531 13.1152V10.8747C15.7531 10.1843 15.1934 9.6247 14.5031 9.6247L9.89048 9.6247C9.88396 9.55128 9.87713 9.47787 9.87 9.40448L9.81597 8.8486C9.73354 8.00049 8.83294 7.49258 8.06451 7.86084C6.43029 8.64403 4.95085 9.71578 3.69736 11.0245L3.59816 11.1281C3.13395 11.6128 3.13395 12.3771 3.59815 12.8618L3.69736 12.9654C4.95085 14.2741 6.43029 15.3459 8.06451 16.1291C8.83293 16.4973 9.73354 15.9894 9.81597 15.1413L9.87 14.5854C9.87713 14.512 9.88396 14.4386 9.89048 14.3652H14.5031ZM9.19511 12.8652C8.92874 12.8652 8.69326 13.0045 8.56008 13.216C8.49523 13.319 8.45464 13.4391 8.44656 13.5685C8.42842 13.8594 8.40524 14.15 8.37703 14.4403L8.36135 14.6017C7.3253 14.0677 6.36316 13.4028 5.49838 12.6239C5.27402 12.4218 5.05622 12.2121 4.84538 11.995C5.86892 10.9409 7.05651 10.0607 8.36135 9.38824L8.37703 9.54959C8.40524 9.83987 8.42842 10.1305 8.44656 10.4214C8.47122 10.8167 8.79902 11.1247 9.19511 11.1247H14.2531V12.8652H9.19511Z" fill="var(--text-color)"></path> </g></svg>
+                </div>
+                <span>On this page</span>
+            </div>
+            <div class="topicHeaders">
+                <div class="tHeader showing">
+                    Subtopic 1 
+                </div>
+                <div class="tHeader">
+                    Subtopic 2
+                </div>
+                <div class="tHeader">
+                    Subtopic 3
+                </div>
+                <div class="tHeader">
+                    Subtopic 4
+                </div>
+                <div class="tHeader">
+                    Subtopic 5
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/course.js"></script>
+
+    
+
+</body>
+</html>

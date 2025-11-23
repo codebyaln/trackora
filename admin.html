@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Trackora</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+<link rel="stylesheet" href="css/authentication.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/datatables.min.css">
+    <!-- <script src="js/ApiService.js"></script>
+    <script src="js/authentication.js"></script> -->
+</head>
+
+<body>
+
+    <div class="appNameContainer">
+        <div class="appIcon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <path d="M20.3873 7.1575L11.9999 12L3.60913 7.14978" stroke="var(--color-text)" stroke-width="1"
+                        stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M12 12V21" stroke="var(--color-text)" stroke-width="1" stroke-linecap="round"
+                        stroke-linejoin="round"></path>
+                    <path
+                        d="M11 2.57735C11.6188 2.22008 12.3812 2.22008 13 2.57735L19.6603 6.42265C20.2791 6.77992 20.6603 7.44017 20.6603 8.1547V15.8453C20.6603 16.5598 20.2791 17.2201 19.6603 17.5774L13 21.4226C12.3812 21.7799 11.6188 21.7799 11 21.4226L4.33975 17.5774C3.72094 17.2201 3.33975 16.5598 3.33975 15.8453V8.1547C3.33975 7.44017 3.72094 6.77992 4.33975 6.42265L11 2.57735Z"
+                        stroke="var(--color-text)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M8.5 4.5L16 9" stroke="var(--color-text)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    </path>
+                </g>
+            </svg>
+           
+        </div>
+        <div class="appName">Trackora</div>
+    </div>
+
+    <div class="workspace">
+        <div class="workspaceBody">
+            <div class="bodyWrappar">
+                <div class="ws-header">
+                    <h1 id="ws-header">User</h1>
+                </div>
+                <div class="ws-content" id="ws-profile">
+                   <div class="extender"></div>
+                   <div class="extender blue"></div>
+                   <div class="extender red"></div>
+                   <div class="extender green"></div>
+                   <div class="extender blue"></div>
+                </div>
+                <div class="ws-content" id="ws-user">
+                    <div class="filter">
+                        <div class="switch">
+                            <div class="switch-selector selector" id="switch-selector"></div>
+                            <button class="switchBtn switchBtns" data-select="student">Student</button>
+                            <button class="switchBtn switchBtns" data-select="mentor">Mentor</button>
+                            <button class="switchBtn switchBtns" data-select="admin">Admin</button>
+                        </div>
+                        <div class="listActionBtns">
+                            <div class="listActionButton" id="userSearchFieldsBtn">
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path fill="var(--text-color)" fill-rule="evenodd"
+                                            d="M4 9a5 5 0 1110 0A5 5 0 014 9zm5-7a7 7 0 104.2 12.6.999.999 0 00.093.107l3 3a1 1 0 001.414-1.414l-3-3a.999.999 0 00-.107-.093A7 7 0 009 2z">
+                                        </path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="listActionButton rot180" id="prevBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path
+                                            d="M16.6582 9.28638C18.098 10.1862 18.8178 10.6361 19.0647 11.2122C19.2803 11.7152 19.2803 12.2847 19.0647 12.7878C18.8178 13.3638 18.098 13.8137 16.6582 14.7136L9.896 18.94C8.29805 19.9387 7.49907 20.4381 6.83973 20.385C6.26501 20.3388 5.73818 20.0469 5.3944 19.584C5 19.053 5 18.1108 5 16.2264V7.77357C5 5.88919 5 4.94701 5.3944 4.41598C5.73818 3.9531 6.26501 3.66111 6.83973 3.6149C7.49907 3.5619 8.29805 4.06126 9.896 5.05998L16.6582 9.28638Z"
+                                            stroke="var(--text-color)" stroke-width="2" stroke-linejoin="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="listActionButton" id="nextBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path
+                                            d="M16.6582 9.28638C18.098 10.1862 18.8178 10.6361 19.0647 11.2122C19.2803 11.7152 19.2803 12.2847 19.0647 12.7878C18.8178 13.3638 18.098 13.8137 16.6582 14.7136L9.896 18.94C8.29805 19.9387 7.49907 20.4381 6.83973 20.385C6.26501 20.3388 5.73818 20.0469 5.3944 19.584C5 19.053 5 18.1108 5 16.2264V7.77357C5 5.88919 5 4.94701 5.3944 4.41598C5.73818 3.9531 6.26501 3.66111 6.83973 3.6149C7.49907 3.5619 8.29805 4.06126 9.896 5.05998L16.6582 9.28638Z"
+                                            stroke="var(--text-color)" stroke-width="2" stroke-linejoin="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="listActionButton" id="refreshBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path
+                                            d="M21 3V8M21 8H16M21 8L18 5.29168C16.4077 3.86656 14.3051 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.2832 21 19.8675 18.008 20.777 14"
+                                            stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="listActionBtn" id="newEnrollmentBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path
+                                            d="M15 12H12M12 12H9M12 12V9M12 12V15M17 21H7C4.79086 21 3 19.2091 3 17V7C3 4.79086 4.79086 3 7 3H17C19.2091 3 21 4.79086 21 7V17C21 19.2091 19.2091 21 17 21Z"
+                                            stroke="var(--color-text)" stroke-width="2" stroke-linecap="round"></path>
+                                    </g>
+                                </svg>
+                                <div>New User</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filterContents">
+                        <!-- <div class="filterItem disable" id="userFilterItemName">
+                            <label for="filterItemId">Firstname: </label>
+                            <input type="text" class="filterItemValue">
+                            <button class="filterRemoveBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g clip-path="url(#clip0_429_11083)"> <path d="M7 7.00006L17 17.0001M7 17.0001L17 7.00006" stroke="var(--text-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path> </g> <defs> <clipPath id="clip0_429_11083"> <rect width="24" height="24" fill="white"></rect> </clipPath> </defs> </g></svg>
+                            </button>
+                        </div> -->
+                    </div>
+
+                    <div class="loading show"  id="listLoading">
+                        <div class="animatedLoading">
+                            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" class="hds-flight-icon--animation-loading"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g fill="var(--text-color)" fill-rule="evenodd" clip-rule="evenodd"> <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z" opacity=".2"></path> <path d="M7.25.75A.75.75 0 018 0a8 8 0 018 8 .75.75 0 01-1.5 0A6.5 6.5 0 008 1.5a.75.75 0 01-.75-.75z"></path> </g> </g></svg>
+                        </div>
+                    </div>
+
+                    <div class="items hideAny" id="userItems">
+                        
+
+
+                        <div class="item hideAny">
+                            <img src="img/image.png" alt="">
+                            <div>
+                                <div class="name">Alan</div>
+                                <div class="desc">
+                                    <div class="email">alan@gmail.com</div>
+                                    <div class="isEnable">Enabled</div>
+                                </div>
+                            </div>
+                            <div class="options">
+                                <div class="option course" title="Course">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 10.4V20M12 10.4C12 8.15979 12 7.03969 11.564 6.18404C11.1805 5.43139 10.5686 4.81947 9.81596 4.43597C8.96031 4 7.84021 4 5.6 4H4.6C4.03995 4 3.75992 4 3.54601 4.10899C3.35785 4.20487 3.20487 4.35785 3.10899 4.54601C3 4.75992 3 5.03995 3 5.6V16.4C3 16.9601 3 17.2401 3.10899 17.454C3.20487 17.6422 3.35785 17.7951 3.54601 17.891C3.75992 18 4.03995 18 4.6 18H7.54668C8.08687 18 8.35696 18 8.61814 18.0466C8.84995 18.0879 9.0761 18.1563 9.29191 18.2506C9.53504 18.3567 9.75977 18.5065 10.2092 18.8062L12 20M12 10.4C12 8.15979 12 7.03969 12.436 6.18404C12.8195 5.43139 13.4314 4.81947 14.184 4.43597C15.0397 4 16.1598 4 18.4 4H19.4C19.9601 4 20.2401 4 20.454 4.10899C20.6422 4.20487 20.7951 4.35785 20.891 4.54601C21 4.75992 21 5.03995 21 5.6V16.4C21 16.9601 21 17.2401 20.891 17.454C20.7951 17.6422 20.6422 17.7951 20.454 17.891C20.2401 18 19.9601 18 19.4 18H16.4533C15.9131 18 15.643 18 15.3819 18.0466C15.15 18.0879 14.9239 18.1563 14.7081 18.2506C14.465 18.3567 14.2402 18.5065 13.7908 18.8062L12 20" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                </div>
+
+                                <div class="option enrollment" title="">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H11M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M17 15V18M17 21V18M17 18H14M17 18H20" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                </div>
+
+                                <div class="option dm">
+                                    <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path fill="var(--color-text)" d="M160 826.88 273.536 736H800a64 64 0 0 0 64-64V256a64 64 0 0 0-64-64H224a64 64 0 0 0-64 64v570.88zM296 800 147.968 918.4A32 32 0 0 1 96 893.44V256a128 128 0 0 1 128-128h576a128 128 0 0 1 128 128v416a128 128 0 0 1-128 128H296z"></path><path fill="var(--color-text)" d="M352 512h320q32 0 32 32t-32 32H352q-32 0-32-32t32-32zm0-192h320q32 0 32 32t-32 32H352q-32 0-32-32t32-32z"></path></g></svg>
+                                </div>
+                                
+                                <div class="option edit">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path opacity="0.15" d="M4 20H8L18 10L14 6L4 16V20Z" fill="var(--color-text)"></path> <path d="M18 10L21 7L17 3L14 6M18 10L8 20H4V16L14 6M18 10L14 6" stroke="var(--color-text)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="ws-content gap10" id="ws-course">
+                    
+                    <div class="filter">
+                        <div class="view-switcher">
+                            <button id="gridView">🔳 Grid</button>
+                            <button id="listView">📋 List</button>
+                        </div>
+                    </div>
+                    <div class="course-cat mt10">
+                        <h3 class="cat-header">Programming</h3>
+                        <div class="cat-items mt10" id="courseContainer">
+                            <div class="course-item">
+
+                            </div>
+                            <div class="course-item">
+
+                            </div>
+                            <div class="course-item">
+
+                            </div>
+                            <div class="course-item">
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="ws-content" id="ws-enrollment">
+
+                    <div class="filter">
+                        <div class="switch">
+                            <div class="selector" id="cl-switch-selector"></div>
+                            <button class="cl-switchBtn switchBtns" data-select="active">Active</button>
+                            <button class="cl-switchBtn switchBtns" data-select="inactive">Inactive</button>
+                        </div>
+                        <div class="listActionBtns">
+                            <div class="listActionButton rot180" id="prevBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M16.6582 9.28638C18.098 10.1862 18.8178 10.6361 19.0647 11.2122C19.2803 11.7152 19.2803 12.2847 19.0647 12.7878C18.8178 13.3638 18.098 13.8137 16.6582 14.7136L9.896 18.94C8.29805 19.9387 7.49907 20.4381 6.83973 20.385C6.26501 20.3388 5.73818 20.0469 5.3944 19.584C5 19.053 5 18.1108 5 16.2264V7.77357C5 5.88919 5 4.94701 5.3944 4.41598C5.73818 3.9531 6.26501 3.66111 6.83973 3.6149C7.49907 3.5619 8.29805 4.06126 9.896 5.05998L16.6582 9.28638Z" stroke="var(--text-color)" stroke-width="2" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="listActionButton" id="nextBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M16.6582 9.28638C18.098 10.1862 18.8178 10.6361 19.0647 11.2122C19.2803 11.7152 19.2803 12.2847 19.0647 12.7878C18.8178 13.3638 18.098 13.8137 16.6582 14.7136L9.896 18.94C8.29805 19.9387 7.49907 20.4381 6.83973 20.385C6.26501 20.3388 5.73818 20.0469 5.3944 19.584C5 19.053 5 18.1108 5 16.2264V7.77357C5 5.88919 5 4.94701 5.3944 4.41598C5.73818 3.9531 6.26501 3.66111 6.83973 3.6149C7.49907 3.5619 8.29805 4.06126 9.896 5.05998L16.6582 9.28638Z" stroke="var(--text-color)" stroke-width="2" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="listActionButton" id="refreshBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M21 3V8M21 8H16M21 8L18 5.29168C16.4077 3.86656 14.3051 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.2832 21 19.8675 18.008 20.777 14" stroke="var(--text-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                            </div>
+                            <div class="listActionBtn" id="newEnrollmentBtn">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M15 12H12M12 12H9M12 12V9M12 12V15M17 21H7C4.79086 21 3 19.2091 3 17V7C3 4.79086 4.79086 3 7 3H17C19.2091 3 21 4.79086 21 7V17C21 19.2091 19.2091 21 17 21Z" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round"></path> </g></svg>
+                                <div>New Enrollment</div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="content-container ">
+                        <!-- <h3 class="cat-header">Programming</h3> -->
+                        <div class="container-items list-view" id="courseContainer">
+                            <!-- <div class="container-item">
+
+                                
+
+                            </div> -->
+                            <table class="styled-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Course</th>
+                                        <th>Enrollment Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="enrollmentBody">
+                                    <!-- <tr>
+                                        <td>Alan</td>
+                                        <td>Java Fullstatck</td>
+                                        <td>2025-10-31</td>
+                                        <td><span class="status active">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rose</td>
+                                        <td>Spring Boot</td>
+                                        <td>2025-09-21</td>
+                                        <td><span class="status inactive">Inactive</span></td>
+                                    </tr> -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="actionBar">
+            <div class="actionBarContainer">
+                <div class="actionBtn profile">
+                    <img src="img/image.png" alt="">
+                </div>
+                <div class="divider"></div>
+                <button class="actionBtn action-menu-item" id="mn-user">
+                    <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M10.5 3.49804C10.5 5.15396 9.157 6.49609 7.5 6.49609C5.843 6.49609 4.5 5.15396 4.5 3.49804C4.5 1.84212 5.843 0.5 7.5 0.5C9.157 0.5 10.5 1.84212 10.5 3.49804Z"
+                                stroke="var(--color-text)" stroke-linecap="square"></path>
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12.5 14.4909H2.5C2.5 13.7808 2.5 13.1053 2.5 12.4936C2.5 10.8368 3.84315 9.49414 5.5 9.49414H9.5C11.1569 9.49414 12.5 10.8368 12.5 12.4936C12.5 13.1053 12.5 13.7808 12.5 14.4909Z"
+                                stroke="var(--color-text)" stroke-linecap="square"></path>
+                        </g>
+                    </svg>
+                    <span>User</span>
+                </button>
+                <button class="actionBtn action-menu-item" id="mn-course">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M20 12V4C20 2.89543 19.1046 2 18 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V18.5"
+                                stroke="var(--color-text)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M13 2V14L16.8182 11L20 14V5" stroke="var(--color-text)" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </g>
+                    </svg>
+                    <span>Course</span>
+                
+                </button>
+                <button class="actionBtn action-menu-item" id="mn-enrollment">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <circle cx="9" cy="9" r="2" stroke="var(--color-text)" stroke-width="1.5"></circle> <path d="M13 15C13 16.1046 13 17 9 17C5 17 5 16.1046 5 15C5 13.8954 6.79086 13 9 13C11.2091 13 13 13.8954 13 15Z" stroke="var(--color-text)" stroke-width="1.5"></path> <path d="M22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C21.298 5.64118 21.5794 6.2255 21.748 7" stroke="var(--color-text)" stroke-width="1.5" stroke-linecap="round"></path> <path d="M19 12H15" stroke="var(--color-text)" stroke-width="1.5" stroke-linecap="round"></path> <path d="M19 9H14" stroke="var(--color-text)" stroke-width="1.5" stroke-linecap="round"></path> <path d="M19 15H16" stroke="var(--color-text)" stroke-width="1.5" stroke-linecap="round"></path> </g></svg>
+                    Enrollment
+                </button>
+            </div>
+        </div>
+
+        <div class="popupWindow hide" id="popupWindow">
+
+            <div class="popupWindowContainer hide" id="addEnrollment">
+                <div class="pwc-header">
+                    <h2 class="text">
+                        Add Enrollment
+                    </h2>
+                </div>
+                <div class="pws-form">
+                    <div class="pf-field">
+                        <label for="aefCourse">Course</label>
+                        <input type="text" class="addInputBox" id="aefCourse" placeholder="Search user...">
+                        
+                        <ul id="resultsList"></ul>
+                    </div>
+                    <div class="pf-field">
+                        <label for="aefStudent">Student</label>
+                        <!-- <select name="" id="" autocomplete="on"> -->
+                        <input type="text" class="addInputBox" id="aefStudent" placeholder="Search user...">
+                        <ul id="resultsList"></ul>  
+                    </div> 
+                    <div class="pf-field">
+                        
+                        <div class="selectMentors">
+                            <label for="aefMentors">Mentors: </label>
+                        
+                            <div class="selectedMentors">
+                                <div class="selectedMentor">
+                                    <div class="selectedMentorText">Alan</div>
+                                    <span class="selectedMentorRemove">X</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <select name="" id="" autocomplete="on"> -->
+                        <input type="text" class="addInputBox" id="aefMentors" placeholder="Search user...">
+                        <ul id="aefMentorsList"></ul>  
+                    </div>            
+                </div>
+                <div class="pwc-footer">
+                    <button class="button cancel" id="popupCancelBtn">Cancel</button>
+                    <button class="button">Submit</button>
+                </div>
+            </div>
+            <div class="popupWindowContainer hide" id="userSearchFields">
+                <div class="pwc-header">
+                    <h2 class="text">
+                        Search User
+                    </h2>
+                </div>
+                <div class="pws-form">
+                    <div class="pf-field">
+                        <label for="auFirstname">Firstname</label>
+                        <input type="text" class="addInputBox" id="suFirstname" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auLastname">Lastname</label>
+                        <input type="text" class="addInputBox" id="suLastname" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auEmail">Email</label>
+                        <input type="text" class="addInputBox" id="suEmail" placeholder="Search user...">
+                    </div>
+                </div>
+                <div class="pwc-footer">
+                    <button class="button cancel" id="userSearchFieldsCancelBtn">Cancel</button>
+                    <button class="button" id="searchUserFormSubmit">Search</button>
+                </div>
+            </div>
+            <div class="popupWindowContainer" id="addUser">
+                <div class="pwc-header">
+                    <h2 class="text">
+                        Add User
+                    </h2>
+                </div>
+                <div class="pws-form ">
+                    <div class="pf-field">
+                        <label for="auFirstname">Firstname</label>
+                        <input type="text" class="addInputBox" id="auFirstname" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auLastname">Lastname</label>
+                        <input type="text" class="addInputBox" id="auLastname" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auEmail">Email</label>
+                        <input type="text" class="addInputBox" id="auEmail" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auPassword">Password</label>
+                        <input type="text" class="addInputBox" id="auPassword" placeholder="Search user...">
+                    </div>
+                    <div class="pf-field">
+                        <label for="auType">Password</label>
+                        
+                        <select name="auType" class="addInputBox" id="auType">
+                            <option value="student">Student</option>
+                            <option value="mentor">Mentor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pwc-footer">
+                    <button class="button cancel" id="addUserCancelBtn">Cancel</button>
+                    <button class="button" id="addUserFormSubmit" onclick="submitNewUser()">Submit</button>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+
+    
+
+    <script src="js/api-client.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/actionBar.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/jquery-3.7.1.js"></script>
+    <script src="js/datatables.min.js"></script>
+
+
+</body>
+
+</html>

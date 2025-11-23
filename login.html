@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Trackora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/popup.css">
+
+</head>
+<body>
+
+<div class="loginPageContainer">
+
+    <div class="coverImage">
+        <div class="coverImageContainer" id="coverImageContainer">
+            
+        </div>
+    </div>
+
+    <div class="loginForm">
+
+        <div class="welcomeText">Welcome Back</div>
+            <div class="quotes">Enter your email and password to access your account</div>
+        <form id="loginForm">
+            
+        <div class="emailId formFields">
+            <label for="emailId">Email</label>
+            <input type="text" class="emailId" id="loginMailId">
+        </div>
+        <div class="password formFields">
+            <label for="password">Password</label>
+            <input type="password" class="password" id="loginPassword">
+        </div>
+        <div class="rememberNForgotpass">
+            <div class="rememberMe">
+                <div class="checkbox-wrapper-46">
+                <input type="checkbox" id="cbx-46" class="inp-cbx" />
+                <label for="cbx-46" class="cbx"
+                    ><span>
+                    <svg viewBox="0 0 12 10" height="10px" width="12px">
+                        <polyline points="1.5 6 4.5 9 10.5 1"></polyline></svg></span
+                    ><span>Remember me</span>
+                </label>
+                </div>
+            </div>
+            <div class="forgotPass">
+                <button type="button" class="forgotPassword" id="forgotPasswordBtn">Forgot password</button>
+            </div>
+        </div>
+        <button type="submit" class="submitBtn" id="submitBtn">Login</button>
+    </form>
+    </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-content">
+    <h2>Overlay Window</h2>
+    <p>This is a popup with blurred background.</p>
+    <button id="closeOverlay">Close</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="js/script.js"></script>
+<!-- <script src="js/particle-bg.js"></script> -->
+<script src="js/login.js"></script>
+
+    
+</body>
+</html>
